@@ -47,6 +47,7 @@ app.post("/tasks", async (req, res) => {
   try {
     const { title } = req.body;
 
+    // Validate task title before inserting into database
     if (!title || !title.trim()) {
       return res.status(400).json({
         message: "Title is required",
